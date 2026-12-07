@@ -5,8 +5,14 @@ export type Product = {
     emoji: string;
 };
 
+export type Category = {
+    id: number;
+    name: string;
+    image: string;
+};
+
 export type RootStackParamList = {
-    Tabs: undefined;
+    Drawer: undefined;
     Product: { product: Product };
 };
 

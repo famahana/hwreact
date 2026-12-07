@@ -1,62 +1,84 @@
+import 'react-native-gesture-handler';
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createDrawerNavigator } from '@react-navigation/drawer';
 import { Ionicons } from '@expo/vector-icons';
 import { RootStackParamList } from './src/Types/types';
-import HomeScreen from './src/Screens/HomeScreen';
-import LikeScreen from './src/Screens/LikeScreen';
+import MainTabs from './src/Screens/MainTabs';
+import DrawerContent from './src/Screens/DrawerContent';
+import CategoriesScreen from './src/Screens/CategoriesScreen';
 import ProductScreen from './src/Screens/ProductScreen';
 import PlaceholderScreen from './src/Screens/PlaceHolderScreen';
 import HeartButton from './src/Components/HeartButton';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
-const Tab = createBottomTabNavigator();
+const Drawer = createDrawerNavigator();
 
-type IconName = React.ComponentProps<typeof Ionicons>['name'];
-
-const ICONS: Record<string, [IconName, IconName]> = {
-  Home: ['home', 'home-outline'],
-  Search: ['search', 'search-outline'],
-  Like: ['heart', 'heart-outline'],
-  Bag: ['bag', 'bag-outline'],
-  Profile: ['person', 'person-outline'],
-};
-
-function Tabs() {
-  return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        tabBarActiveTintColor: '#4E9A8A',
-        tabBarShowLabel: false,
-        tabBarIcon: ({ focused, color, size }) => (
-          <Ionicons name={ICONS[route.name][focused ? 0 : 1]} size={size} color={color} />
-        ),
-      })}
-    >
-      <Tab.Screen name="Home" component={HomeScreen} options={{ title: 'AURA SHOP' }} />
-      <Tab.Screen name="Search">{() => <PlaceholderScreen title="Search" />}</Tab.Screen>
-      <Tab.Screen name="Like" component={LikeScreen} options={{ title: 'Улюблені' }} />
-      <Tab.Screen name="Bag">{() => <PlaceholderScreen title="Bag" />}</Tab.Screen>
-      <Tab.Screen name="Profile">{() => <PlaceholderScreen title="Profile" />}</Tab.Screen>
-    </Tab.Navigator>
-  );
+function DrawerRoot() {
+    return (
+        <Drawer.Navigator
+            drawerContent={(props) => <DrawerContent {...props} />}
+            screenOptions={{
+                headerTitleAlign: 'center',
+                drawerActiveBackgroundColor: '#4E9A8A',
+                drawerActiveTintColor: '#fff',
+                drawerInactiveTintColor: '#333',
+            }}
+        >
+            <Drawer.Screen
+                name="Main"
+                component={MainTabs}
+                options={{
+                    title: 'AURA SHOP',
+                    drawerLabel: 'Головна',
+                    drawerIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} />,
+                }}
+            />
+            <Drawer.Screen
+                name="Categories"
+                component={CategoriesScreen}
+                options={{
+                    title: 'Категорії',
+                    drawerIcon: ({ color, size }) => <Ionicons name="grid-outline" size={size} color={color} />,
+                }}
+            />
+            <Drawer.Screen
+                name="Orders"
+                options={{
+                    title: 'Мої замовлення',
+                    drawerIcon: ({ color, size }) => <Ionicons name="reader-outline" size={size} color={color} />,
+                }}
+            >
+                {() => <PlaceholderScreen title="Мої замовлення" />}
+            </Drawer.Screen>
+            <Drawer.Screen
+                name="Settings"
+                options={{
+                    title: 'Налаштування',
+                    drawerIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color} />,
+                }}
+            >
+                {() => <PlaceholderScreen title="Налаштування" />}
+            </Drawer.Screen>
+        </Drawer.Navigator>
+    );
 }
 
 export default function App() {
-  return (
-    <NavigationContainer>
-      <Stack.Navigator>
-        <Stack.Screen name="Tabs" component={Tabs} options={{ headerShown: false }} />
-        <Stack.Screen
-          name="Product"
-          component={ProductScreen}
-          options={({ route }) => ({
-            title: '',
-            headerRight: () => <HeartButton id={route.params.product.id} />,
-          })}
-        />
-      </Stack.Navigator>
-    </NavigationContainer>
-  );
+    return (
+        <NavigationContainer>
+            <Stack.Navigator>
+                <Stack.Screen name="Drawer" component={DrawerRoot} options={{ headerShown: false }} />
+                <Stack.Screen
+                    name="Product"
+                    component={ProductScreen}
+                    options={({ route }) => ({
+                        title: '',
+                        headerRight: () => <HeartButton id={route.params.product.id} />,
+                    })}
+                />
+            </Stack.Navigator>
+        </NavigationContainer>
+    );
 }

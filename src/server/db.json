@@ -1,0 +1,14 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "Одяг",
+      "image": "/images/cloth.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Аксесуари",
+      "image": "/images/accessories.png"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Product'>;
 const SIZES = [7, 8, 9, 10, 11];
 const COLORS = ['#DDD', '#FFF', '#AAA', '#333'];
 
-export default function ProductScreen({ navigation, route }: Props) {
+export default function ProductScreen({ route }: Props) {
     const { product } = route.params;
     const [size, setSize] = useState(8);
     const [color, setColor] = useState(COLORS[0]);
@@ -47,10 +47,10 @@ export default function ProductScreen({ navigation, route }: Props) {
             </View>
 
             <View style={[styles.row, { marginTop: 24 }]}>
-                <TouchableOpacity style={[styles.btn, styles.btnFilled]} onPress={() => navigation.navigate('Bag')}>
+                <TouchableOpacity style={[styles.btn, styles.btnFilled]}>
                     <Text style={{ color: '#fff', fontWeight: '700' }}>ADD TO BAG</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={[styles.btn, styles.btnOutline]} onPress={() => navigation.navigate('Bag')}>
+                <TouchableOpacity style={[styles.btn, styles.btnOutline]}>
                     <Text style={{ color: '#4E9A8A', fontWeight: '700' }}>BUY NOW</Text>
                 </TouchableOpacity>
             </View>
